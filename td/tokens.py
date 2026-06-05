@@ -58,6 +58,9 @@ class TokenType(Enum):
     EOF = auto()         # Конец файла
     ILLEGAL = auto()     # Неизвестный символ (для ошибок)
 
+    EQ = auto()
+    NOT_EQ = auto()
+
 @dataclass
 class Token:
     type: TokenType
