@@ -48,5 +48,78 @@ class TestTokens(unittest.TestCase):
             self.assertEqual(token.type, expected.type, f"Ожидался тип {expected.type}, получен {token.type}")
             self.assertEqual(token.lexeme, expected.lexeme, f"Ожидалась лексема '{expected.lexeme}', получена '{token.lexeme}'")
 
+
+    def test_identifiers_and_keywords(self):
+        source_code = """
+        age: Int <- 25;
+        price: Float <- 10.5;
+        function is_valid() {
+            return true;
+        }
+        null_val: Float <- null;
+        if (age > 18) {
+            # Этот комментарий должен быть проигнорирован лексером
+            my_var <- false;
+        }
+        """
+        
+        expected_tokens = [
+            Token(TokenType.IDENTIFIER, "age", None, 2),
+            Token(TokenType.COLON, ":", None, 2),
+            Token(TokenType.TYPE_INT, "Int", None, 2),
+            Token(TokenType.ASSIGN, "<-", None, 2),
+            Token(TokenType.INTEGER, "25", 25, 2),
+            Token(TokenType.SEMICOLON, ";", None, 2),
+            
+            Token(TokenType.IDENTIFIER, "price", None, 3),
+            Token(TokenType.COLON, ":", None, 3),
+            Token(TokenType.TYPE_FLOAT, "Float", None, 3),
+            Token(TokenType.ASSIGN, "<-", None, 3),
+            Token(TokenType.FLOAT, "10.5", 10.5, 3),
+            Token(TokenType.SEMICOLON, ";", None, 3),
+            
+            Token(TokenType.FUNCTION, "function", None, 4),
+            Token(TokenType.IDENTIFIER, "is_valid", None, 4),
+            Token(TokenType.LPAREN, "(", None, 4),
+            Token(TokenType.RPAREN, ")", None, 4),
+            Token(TokenType.LBRACE, "{", None, 4),
+            
+            Token(TokenType.RETURN, "return", None, 5), 
+            Token(TokenType.TRUE, "true", True, 5),
+            Token(TokenType.SEMICOLON, ";", None, 5),
+            Token(TokenType.RBRACE, "}", None, 6),
+            
+            Token(TokenType.IDENTIFIER, "null_val", None, 7),
+            Token(TokenType.COLON, ":", None, 7),
+            Token(TokenType.TYPE_FLOAT, "Float", None, 7),
+            Token(TokenType.ASSIGN, "<-", None, 7),
+            Token(TokenType.NULL, "null", None, 7),
+            Token(TokenType.SEMICOLON, ";", None, 7),
+            
+            Token(TokenType.IF, "if", None, 8),
+            Token(TokenType.LPAREN, "(", None, 8),
+            Token(TokenType.IDENTIFIER, "age", None, 8),
+            Token(TokenType.GREATER, ">", None, 8),
+            Token(TokenType.INTEGER, "18", 18, 8),
+            Token(TokenType.RPAREN, ")", None, 8),
+            Token(TokenType.LBRACE, "{", None, 8),
+            
+            Token(TokenType.IDENTIFIER, "my_var", None, 10),
+            Token(TokenType.ASSIGN, "<-", None, 10),
+            Token(TokenType.FALSE, "false", False, 10),
+            Token(TokenType.SEMICOLON, ";", None, 10),
+            Token(TokenType.RBRACE, "}", None, 11),
+            
+            Token(TokenType.EOF, "", None, 12)
+        ]
+        
+        lexer = Lexer(source_code)
+        
+        for expected in expected_tokens:
+            token = lexer.next_token()
+            self.assertEqual(token.type, expected.type, f"Ожидался тип {expected.type}, получен {token.type} для лексемы '{expected.lexeme}'")
+            self.assertEqual(token.lexeme, expected.lexeme, f"Ожидалась лексема '{expected.lexeme}', получена '{token.lexeme}'")
+            self.assertEqual(token.literal, expected.literal, f"Ожидалось значение {expected.literal}, получено {token.literal}")
+
 if __name__ == '__main__':
     unittest.main()

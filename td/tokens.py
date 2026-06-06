@@ -25,6 +25,7 @@ class TokenType(Enum):
     AND = auto()         # and
     OR = auto()          # or
     NOT = auto()         # not
+    RETURN = auto()
 
     # Типы данных 
     TYPE_INT = auto()    # Int
@@ -70,3 +71,34 @@ class Token:
 
     def __repr__(self) -> str:
         return f"Token({self.type.name}, '{self.lexeme}', {self.literal})"
+
+# Словарь для быстрого поиска ключевых слов и типов
+KEYWORDS = {
+    "function": TokenType.FUNCTION,
+    "if": TokenType.IF,
+    "elif": TokenType.ELIF,
+    "else": TokenType.ELSE,
+    "while": TokenType.WHILE,
+    "repeat": TokenType.REPEAT,
+    "until": TokenType.UNTIL,
+    "for": TokenType.FOR,
+    "in": TokenType.IN,
+    "true": TokenType.TRUE,
+    "false": TokenType.FALSE,
+    "null": TokenType.NULL,
+    "and": TokenType.AND,
+    "or": TokenType.OR,
+    "not": TokenType.NOT,
+    "return": TokenType.RETURN,
+    
+    # Типы данных 
+    "Int": TokenType.TYPE_INT,
+    "Float": TokenType.TYPE_FLOAT,
+    "String": TokenType.TYPE_STRING,
+    "Bool": TokenType.TYPE_BOOL,
+    "Vector": TokenType.TYPE_VECTOR,
+}
+
+def lookup_identifier(ident: str) -> TokenType:
+    """Проверяет, является ли строка ключевым словом. Если нет — это обычный идентификатор."""
+    return KEYWORDS.get(ident, TokenType.IDENTIFIER)
